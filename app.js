@@ -129,10 +129,10 @@
       {
         id: "all",
         code: "Tổng hợp",
-        title: "Cả 2 Mã đề (01 + 02)",
-        subtitle: "Toàn bộ 30 câu trắc nghiệm ôn tập tổng hợp cuối kì PH1120",
+        title: "Tất cả 4 đề ôn tập",
+        subtitle: `Toàn bộ ${window.QUIZ_DATA.length} câu trắc nghiệm tổng hợp ôn thi cuối kỳ PH1120`,
         count: window.QUIZ_DATA.length,
-        durationMinutes: 60
+        durationMinutes: 90
       }
     ];
 
