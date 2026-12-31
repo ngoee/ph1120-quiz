@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập Trắc nghiệm Vật lý Đại cương 2 (PH1120) — HUST</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-badge">PH1120</span>
+        <div>
+          <h1>Ôn tập Vật lý Đại cương 2</h1>
+          <p class="subtitle">ĐHBK Hà Nội · Trắc nghiệm có lời giải chi tiết từng đáp án</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="icon-btn" title="Chuyển chế độ Sáng / Tối" aria-label="Chuyển giao diện Sáng / Tối">
+          <span id="themeIcon">🌙</span>
+        </button>
+      </div>
+    </div>
+    <nav class="container main-nav" role="tablist">
+      <button class="nav-tab active" data-tab="quiz" role="tab" aria-selected="true">📝 Luyện Trắc nghiệm</button>
+      <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">🃏 Flashcard Lý thuyết</button>
+      <button class="nav-tab" data-tab="formulas" role="tab" aria-selected="false">📐 Tra cứu Công thức</button>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== TAB 1: QUIZ ==================== -->
+    <section id="tab-quiz" class="tab-panel active">
+      <!-- Setup / Exam Picker Screen -->
+      <div id="quizSetup" class="card setup-card">
+        <div class="setup-header">
+          <h2>Chọn Đề ôn tập</h2>
+          <p class="muted">Chọn 1 trong 2 mã đề tham khảo cuối kì (PH1120-26) hoặc làm tổng hợp. Ở chế độ <strong>Luyện tập</strong>, ngay khi bạn chọn một đáp án, hệ thống sẽ chấm và hiện <strong>lời giải chi tiết + phân tích đáp án</strong>.</p>
+        </div>
+
+        <div class="exam-grid" id="examGrid">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="setup-options">
+          <div class="option-group">
+            <label class="group-label">Chế độ làm bài</label>
+            <div class="segmented" id="modeSegmented">
+              <button type="button" class="seg-btn active" data-mode="practice">
+                ⚡ Luyện tập (Hiện lời giải ngay)
+              </button>
+              <button type="button" class="seg-btn" data-mode="exam">
+                ⏱️ Thi thử (Chấm cuối bài)
+              </button>
+            </div>
+          </div>
+
+          <div class="option-group toggles-row">
+            <label class="checkbox-pill">
+              <input type="checkbox" id="shuffleOptions" checked>
+              <span>Trộn thứ tự đáp án A/B/C/D</span>
+            </label>
+            <label class="checkbox-pill">
+              <input type="checkbox" id="shuffleQuestions">
+              <span>Trộn thứ tự câu hỏi</span>
+            </label>
+          </div>
+          <p class="hint-note">💡 Mẹo: Đề gốc có khá nhiều câu đáp án đúng ở vị trí A, nên mặc định bật <em>Trộn thứ tự đáp án</em> để bạn luyện phản xạ thực tế tốt hơn.</p>
+        </div>
+
+        <div class="setup-footer">
+          <button id="startQuizBtn" class="btn btn-primary btn-lg">Bắt đầu làm bài →</button>
+          <button id="reviewWrongBtn" class="btn btn-outline hidden">
+            🔁 Ôn lại câu sai (<span id="wrongCountBadge">0</span>)
+          </button>
+          <button id="resetProgressBtn" class="btn btn-ghost">Đặt lại thống kê</button>
+        </div>
+      </div>
+
+      <!-- Active Quiz Screen -->
+      <div id="quizRunner" class="hidden">
+        <!-- Constants Bar -->
+        <details class="constants-bar">
+          <summary>📋 Hằng số vật lý sử dụng trong đề thi (bấm để xem / ẩn)</summary>
+          <div class="constants-grid" id="constantsContent">
+            <span>$k = 9 \cdot 10^9\text{ N}\cdot\text{m}^2/\text{C}^2$</span>
+            <span>$\varepsilon_0 = 8{,}85 \cdot 10^{-12}\text{ F/m}$</span>
+            <span>$\mu_0 = 4\pi \cdot 10^{-7}\text{ T}\cdot\text{m/A}$</span>
+            <span>$e = 1{,}6 \cdot 10^{-19}\text{ C}$</span>
+            <span>$m_e = 9{,}1 \cdot 10^{-31}\text{ kg}$</span>
+            <span>$c = 3 \cdot 10^8\text{ m/s}$</span>
+          </div>
+        </details>
+
+        <!-- Quiz Top Bar -->
+        <div class="quiz-topbar card">
+          <div class="quiz-meta">
+            <span id="activeExamBadge" class="badge">Mã đề 01</span>
+            <span id="activeModeBadge" class="badge badge-soft">Luyện tập</span>
+            <span id="timerDisplay" class="timer hidden">45:00</span>
+          </div>
+          <div class="quiz-stats-inline">
+            <span>Câu <strong id="qProgressText">1 / 15</strong></span>
+            <span class="dot">·</span>
+            <span class="stat-ok">Đúng: <strong id="liveCorrect">0</strong></span>
+            <span class="stat-err">Sai: <strong id="liveWrong">0</strong></span>
+          </div>
+          <div class="quiz-top-actions">
+            <button id="finishExamBtn" class="btn btn-primary btn-sm hidden">Nộp bài</button>
+            <button id="exitQuizBtn" class="btn btn-ghost btn-sm">← Đổi đề</button>
+          </div>
+        </div>
+
+        <div class="progress-track">
+          <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="quiz-layout">
+          <!-- Main Question Card -->
+          <div class="card question-card">
+            <div class="question-head">
+              <div class="q-tags">
+                <span id="qNumberTag" class="q-num">Câu 1</span>
+                <span id="qTopicTag" class="tag">Điện trường tĩnh</span>
+                <span id="qDiffTag" class="tag tag-diff">Cơ bản</span>
+              </div>
+              <span id="qSourceTag" class="muted-sm">Mã đề 01 · Câu gốc #1</span>
+            </div>
+
+            <div id="qContextBox" class="context-box hidden"></div>
+            <div id="qPrompt" class="question-prompt"></div>
+
+            <div id="optionsList" class="options-list"></div>
+
+            <!-- Detailed Solution Box (Shown immediately after picking in Practice Mode or after Submit) -->
+            <div id="solutionBox" class="solution-box hidden">
+              <div id="solutionVerdict" class="solution-verdict"></div>
+              <div id="chosenFeedback" class="chosen-feedback"></div>
+              <div class="solution-formula-wrap">
+                <div class="sol-label">Công thức trọng tâm</div>
+                <div id="solutionFormula" class="solution-formula"></div>
+              </div>
+              <div class="solution-steps-wrap">
+                <div class="sol-label">Lời giải chi tiết</div>
+                <ol id="solutionSteps" class="solution-steps"></ol>
+              </div>
+              <details class="all-options-analysis">
+                <summary>🔍 Xem phân tích tất cả 4 đáp án</summary>
+                <ul id="allOptionsNotes" class="all-options-list"></ul>
+              </details>
+            </div>
+
+            <div class="question-nav">
+              <button id="prevBtn" class="btn btn-outline">← Câu trước</button>
+              <button id="nextBtn" class="btn btn-primary">Câu tiếp theo →</button>
+            </div>
+          </div>
+
+          <!-- Sidebar Navigator -->
+          <aside class="card nav-sidebar">
+            <h3>Danh sách câu hỏi</h3>
+            <div id="questionGrid" class="q-grid"></div>
+            <div class="legend">
+              <span><i class="swatch swatch-current"></i>Đang xem</span>
+              <span><i class="swatch swatch-correct"></i>Đúng</span>
+              <span><i class="swatch swatch-wrong"></i>Sai</span>
+              <span><i class="swatch swatch-answered"></i>Đã chọn</span>
+            </div>
+            <p class="kbd-hint">Phím tắt: <code>A–D</code> chọn đáp án · <code>← / →</code> chuyển câu</p>
+          </aside>
+        </div>
+      </div>
+
+      <!-- Summary Screen -->
+      <div id="quizSummary" class="card summary-card hidden">
+        <div class="summary-hero">
+          <div id="scoreRing" class="score-ring">0/15</div>
+          <div>
+            <h2 id="summaryTitle">Hoàn thành bài làm!</h2>
+            <p id="summarySub" class="muted"></p>
+          </div>
+        </div>
+        <div class="summary-actions">
+          <button id="reviewAllBtn" class="btn btn-primary">Xem lại chi tiết từng câu</button>
+          <button id="retryWrongSummaryBtn" class="btn btn-outline hidden">🔁 Làm lại các câu sai</button>
+          <button id="retryExamBtn" class="btn btn-outline">Làm lại đề này</button>
+          <button id="backToSetupBtn" class="btn btn-ghost">← Về trang chọn đề</button>
+        </div>
+        <div id="summaryBreakdown" class="summary-breakdown"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: FLASHCARDS ==================== -->
+    <section id="tab-flashcards" class="tab-panel">
+      <div class="card fc-controls">
+        <div class="fc-filters">
+          <select id="fcChapterFilter" class="select-input">
+            <option value="all">Tất cả các chương (1–6)</option>
+          </select>
+          <label class="checkbox-pill">
+            <input type="checkbox" id="fcOnlyUnmastered">
+            <span>Chỉ hiện thẻ cần ôn</span>
+          </label>
+        </div>
+        <div class="fc-progress-text">
+          Đã thuộc: <strong id="fcMasteredCount">0</strong> / <span id="fcTotalCount">0</span>
+        </div>
+      </div>
+
+      <div class="fc-stage">
+        <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+          <div class="fc-face fc-front">
+            <span id="fcFrontChapter" class="badge">Chương 1</span>
+            <h3 id="fcFrontTitle"></h3>
+            <p class="fc-tap-hint">Bấm vào thẻ hoặc phím Space để lật xem công thức & bẫy thường gặp</p>
+          </div>
+          <div class="fc-face fc-back">
+            <span id="fcBackChapter" class="badge badge-soft">Công thức & Ghi nhớ</span>
+            <div id="fcBackFormula" class="fc-formula"></div>
+            <p id="fcBackMeaning" class="fc-meaning"></p>
+            <div id="fcBackTrap" class="fc-trap"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fc-actions">
+        <button id="fcPrevBtn" class="btn btn-outline">← Trước</button>
+        <button id="fcNeedReviewBtn" class="btn btn-outline">📌 Cần ôn lại</button>
+        <button id="fcMasteredBtn" class="btn btn-primary">✅ Đã thuộc</button>
+        <button id="fcNextBtn" class="btn btn-outline">Sau →</button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FORMULAS ==================== -->
+    <section id="tab-formulas" class="tab-panel">
+      <div class="card formula-toolbar">
+        <input id="formulaSearch" type="search" class="search-input" placeholder="Tìm nhanh: Gauss, tụ phẳng, Lorentz, solenoid, Hall, Maxwell...">
+        <select id="formulaChapterSelect" class="select-input">
+          <option value="all">Tất cả các chương</option>
+        </select>
+      </div>
+      <div id="formulaGrid" class="formula-grid"></div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>PH1120 — Vật lý Đại cương II (ĐHBK Hà Nội) · Nội dung câu hỏi từ <code>PH1120-26.pdf</code> (CLB MST) · Lưu tiến độ tự động trên trình duyệt.</p>
+    </div>
+  </footer>
+
+  <script src="data/questions.js"></script>
+  <script src="data/formulas.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
