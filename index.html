@@ -16,7 +16,7 @@
         <span class="brand-badge">PH1120</span>
         <div>
           <h1>Ôn tập Vật lý Đại cương 2</h1>
-          <p class="subtitle">ĐHBK Hà Nội · Trắc nghiệm có lời giải chi tiết từng đáp án</p>
+          <p class="subtitle">ĐHBK Hà Nội · Trắc nghiệm có lời giải chi tiết &amp; 25 câu Lý thuyết Tự luận</p>
         </div>
       </div>
       <div class="header-actions">
@@ -27,7 +27,8 @@
     </div>
     <nav class="container main-nav" role="tablist">
       <button class="nav-tab active" data-tab="quiz" role="tab" aria-selected="true">📝 Luyện Trắc nghiệm</button>
-      <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">🃏 Flashcard Lý thuyết</button>
+      <button class="nav-tab" data-tab="theory" role="tab" aria-selected="false">📖 Lý thuyết Tự luận (25 câu)</button>
+      <button class="nav-tab" data-tab="flashcards" role="tab" aria-selected="false">🃏 Flashcard Công thức</button>
       <button class="nav-tab" data-tab="formulas" role="tab" aria-selected="false">📐 Tra cứu Công thức</button>
     </nav>
   </header>
@@ -194,7 +195,102 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: FLASHCARDS ==================== -->
+    <!-- ==================== TAB 2: THEORY ESSAY (25 CÂU) ==================== -->
+    <section id="tab-theory" class="tab-panel">
+      <div class="card theory-header-card">
+        <div class="theory-top-row">
+          <div>
+            <h2>Đề cương Lý thuyết Tự luận Cuối kỳ (25 câu)</h2>
+            <p class="muted">Tổng hợp theo khung 25 câu của <code>idquiz.vn</code> (Phần 1: Điện · Phần 2: Từ &amp; Điện từ trường), tích hợp barem chấm điểm từ <code>Tự luận VLDC02.pdf</code> và các đề thi HUST gần nhất.</p>
+          </div>
+          <div class="theory-progress-box">
+            <div class="theory-prog-label">Tiến độ thuộc lý thuyết</div>
+            <div class="theory-prog-num"><strong id="theoryMasteredCount">0</strong> / <span id="theoryTotalCount">25</span> câu</div>
+          </div>
+        </div>
+
+        <div class="progress-track theory-progress-track">
+          <div id="theoryProgressBar" class="progress-fill" style="width: 0%"></div>
+        </div>
+
+        <div class="theory-controls-row">
+          <div class="segmented" id="theoryViewSegmented">
+            <button type="button" class="seg-btn active" data-view="accordion">
+              📋 Danh sách (Bấm để mở đáp án)
+            </button>
+            <button type="button" class="seg-btn" data-view="focus">
+              🎯 Ôn từng câu (Ẩn/Hiện đáp án)
+            </button>
+          </div>
+
+          <div class="theory-filter-group">
+            <select id="theoryPartFilter" class="select-input">
+              <option value="all">Tất cả 25 câu (Phần 1 &amp; 2)</option>
+              <option value="1">Phần 1: Điện (Câu 1–10)</option>
+              <option value="2">Phần 2: Từ &amp; Điện từ (Câu 11–25)</option>
+              <option value="unmastered">📌 Chỉ câu chưa thuộc</option>
+              <option value="barem">🎯 Các câu có barem / hay thi</option>
+            </select>
+            <input id="theorySearch" type="search" class="search-input" placeholder="Tìm nhanh câu lý thuyết: Gauss, tụ cầu, Maxwell, Curie, Lorentz...">
+          </div>
+        </div>
+
+        <div id="theoryAccordionTools" class="theory-bulk-row">
+          <span id="theoryMatchInfo" class="muted-sm">Đang hiển thị 25 / 25 câu</span>
+          <div class="theory-bulk-btns">
+            <button id="theoryExpandAllBtn" type="button" class="btn btn-outline btn-sm">Mở tất cả</button>
+            <button id="theoryCollapseAllBtn" type="button" class="btn btn-ghost btn-sm">Thu gọn tất cả</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode A: Accordion List View -->
+      <div id="theoryAccordionView" class="theory-list"></div>
+
+      <!-- Mode B: Single-Question Active Recall View -->
+      <div id="theoryFocusView" class="quiz-layout hidden">
+        <div class="card theory-focus-card">
+          <div class="question-head">
+            <div class="q-tags">
+              <span id="tfNumberTag" class="q-num">Câu 1</span>
+              <span id="tfPartTag" class="badge badge-soft">Phần 1: Điện</span>
+              <span id="tfStatusTag" class="tag">📌 Chưa thuộc</span>
+            </div>
+            <span id="tfExamRef" class="muted-sm"></span>
+          </div>
+
+          <div id="tfQuestionPrompt" class="theory-focus-question"></div>
+
+          <div class="theory-reveal-bar">
+            <button id="tfRevealBtn" type="button" class="btn btn-primary btn-lg">👁️ Hiện câu trả lời lý thuyết</button>
+            <button id="tfRandomBtn" type="button" class="btn btn-outline">🔀 Chọn ngẫu nhiên</button>
+          </div>
+
+          <div id="tfAnswerArea" class="theory-answer-body hidden"></div>
+
+          <div class="question-nav theory-focus-nav">
+            <button id="tfPrevBtn" type="button" class="btn btn-outline">← Câu trước</button>
+            <div class="tf-mark-group">
+              <button id="tfMarkReviewBtn" type="button" class="btn btn-outline btn-sm">📌 Cần ôn lại</button>
+              <button id="tfMarkMasteredBtn" type="button" class="btn btn-primary btn-sm">✅ Đánh dấu đã thuộc</button>
+            </div>
+            <button id="tfNextBtn" type="button" class="btn btn-primary">Câu tiếp theo →</button>
+          </div>
+        </div>
+
+        <aside class="card nav-sidebar">
+          <h3>Nhảy nhanh (1–25)</h3>
+          <div id="theoryJumpGrid" class="q-grid"></div>
+          <div class="legend">
+            <span><i class="swatch swatch-current"></i>Đang ôn</span>
+            <span><i class="swatch swatch-correct"></i>Đã thuộc</span>
+          </div>
+          <p class="kbd-hint">Phím tắt: <code>Space</code> ẩn/hiện đáp án · <code>← / →</code> chuyển câu</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: FLASHCARDS ==================== -->
     <section id="tab-flashcards" class="tab-panel">
       <div class="card fc-controls">
         <div class="fc-filters">
@@ -254,6 +350,7 @@
   </footer>
 
   <script src="data/questions.js"></script>
+  <script src="data/theory.js"></script>
   <script src="data/formulas.js"></script>
   <script src="app.js"></script>
 </body>

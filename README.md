@@ -14,5 +14,8 @@
   - Nhận xét trực tiếp đáp án bạn vừa chọn và cho phép mở rộng xem phân tích cả 4 đáp án A/B/C/D.
 - **2 chế độ làm bài**: Luyện tập (hiện lời giải ngay) và Thi thử (đếm ngược thời gian, chấm cuối bài).
 - **Trộn thứ tự đáp án / câu hỏi** + lưu tự động danh sách **Ôn lại câu sai** & điểm cao nhất trong `localStorage`.
-- **Flashcard lý thuyết & Tra cứu công thức nhanh** bao quát Chương 1–6 PH1120.
+- **Tab Lý thuyết Tự luận (25 câu theo Đề cương `idquiz.vn` + barem `Tự luận VLDC02.pdf`)**:
+  - **Chế độ Danh sách (Accordion)**: bấm vào từng câu hỏi (Câu 1 → Câu 25) để mở/thu gọn câu trả lời đầy đủ công thức KaTeX, barem chấm điểm và lưu ý hiệu đính; lọc theo Phần 1 (Điện), Phần 2 (Từ & Điện từ), câu chưa thuộc, câu có barem hoặc tìm kiếm tức thì.
+  - **Chế độ Ôn từng câu (Active Recall)**: hiển thị riêng từng câu hỏi kèm bảng nhảy nhanh 1–25, phím `Space` ẩn/hiện đáp án, chọn ngẫu nhiên và đánh dấu tiến độ **Đã thuộc** lưu tự động trên `localStorage`.
+- **Flashcard công thức & Tra cứu công thức nhanh** bao quát Chương 1–6 PH1120.
 - Hỗ trợ giao diện Sáng / Tối và phím tắt (`A–D`, `← / →`).
